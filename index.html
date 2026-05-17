@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chukwuemeka Obi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #e8e0d5;
+    --muted: #7a7265;
+    --accent: #c8a96e;
+    --accent2: #4a9d8f;
+    --red: #c0443a;
+    --white: #f5f0e8;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(13,13,13,0.95) 60%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 48px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero-name span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 16px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-desc {
+    max-width: 400px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0d0d;
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-outline:hover {
+    background: var(--accent);
+    color: #0d0d0d;
+    transform: translateY(-2px);
+  }
+
+  /* ── HERO RIGHT (graphic) ── */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-graphic {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.4s forwards;
+  }
+
+  .hero-graphic svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 80px;
+    right: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 100px 48px;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent2);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 60px;
+  }
+
+  .section-title em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .skill-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .skill-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+
+  .skill-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  .skill-bar {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent2), var(--accent));
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ── EDUCATION ── */
+  .education {
+    background: var(--bg);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -38px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 4px rgba(200, 169, 110, 0.15);
+  }
+
+  .timeline-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .timeline-place {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .timeline-body {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  .timeline-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 12px;
+    background: rgba(200, 169, 110, 0.1);
+    border: 1px solid rgba(200, 169, 110, 0.3);
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .achievements {
+    background: var(--surface);
+  }
+
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .achieve-card {
+    background: var(--card);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, background 0.3s;
+    cursor: default;
+  }
+
+  .achieve-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent2), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .achieve-card:hover {
+    background: #1f1f1f;
+    transform: translateY(-4px);
+  }
+
+  .achieve-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .achieve-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .achieve-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .achieve-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── QUALIFICATIONS ── */
+  .qualifications {
+    background: var(--bg);
+  }
+
+  .qual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .qual-item {
+    background: var(--card);
+    padding: 28px 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+
+  .qual-item:hover { background: #1e1e1e; }
+
+  .qual-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    min-width: 44px;
+  }
+
+  .qual-content {}
+
+  .qual-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .qual-detail {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .qual-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 10px;
+    background: rgba(74, 157, 143, 0.1);
+    border: 1px solid rgba(74, 157, 143, 0.3);
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--accent2);
+    text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--surface);
+    text-align: center;
+    padding: 100px 48px 80px;
+  }
+
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .contact-title em { color: var(--accent); font-style: italic; }
+
+  .contact-sub {
+    color: var(--muted);
+    max-width: 440px;
+    margin: 0 auto 48px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    transition: all 0.25s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  footer span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 48px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── HAMBURGER ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+    z-index: 200;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--accent);
+    transition: all 0.3s;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,13,13,0.97);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 20px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+
+    .hero { grid-template-columns: 1fr; min-height: 100svh; }
+    .hero-left { padding: 100px 20px 60px; }
+    .hero-right { display: none; }
+
+    section { padding: 72px 20px; }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    .achieve-grid { grid-template-columns: 1fr; }
+    .qual-grid { grid-template-columns: 1fr; }
+    .contact { padding: 72px 20px 56px; }
+    footer { padding: 24px 20px; flex-direction: column; gap: 10px; text-align: center; }
+    .divider { margin: 0 20px; }
+
+    .timeline { padding-left: 28px; }
+    .timeline-dot { left: -34px; }
+
+    .hero-name { font-size: clamp(40px, 11vw, 72px); }
+    .hero-tag { font-size: 10px; letter-spacing: 0.18em; }
+    .hero-cta { flex-direction: column; gap: 12px; }
+    .btn { text-align: center; display: block; }
+
+    .section-title { margin-bottom: 40px; }
+    .achieve-card { padding: 28px 22px; }
+    .qual-item { padding: 22px 20px; }
+    .qual-num { font-size: 32px; min-width: 36px; }
+
+    .contact-links { flex-direction: column; align-items: center; }
+    .contact-link { width: 100%; max-width: 320px; justify-content: center; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-left { padding: 90px 16px 48px; }
+    section { padding: 60px 16px; }
+    .achieve-card { padding: 24px 18px; }
+    .timeline-title { font-size: 19px; }
+    .timeline-body { font-size: 13px; }
+    nav { padding: 16px; }
+    .divider { margin: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#education" onclick="closeMenu()">Education</a>
+  <a href="#achievements" onclick="closeMenu()">Achievements</a>
+  <a href="#qualifications" onclick="closeMenu()">Qualifications</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">C.K. Obi</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#qualifications">Qualifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Chemistry Educator · Researcher · Innovator</p>
+    <h1 class="hero-name">
+      Chukwuemeka<br>
+      <span>Kingsley Obi</span>
+    </h1>
+    <p class="hero-sub">B.Sc. (Ed.) Chemistry — University of Benin</p>
+    <p class="hero-desc">
+      A passionate science educator from Benin City, committed to making chemistry accessible,
+      relevant, and exciting for the next generation of Nigerian students.
+    </p>
+    <div class="hero-cta">
+      <a href="#education" class="btn btn-primary">View CV</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <!-- Abstract molecular / educational SVG graphic -->
+      <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="glow1" cx="50%" cy="40%" r="50%">
+            <stop offset="0%" stop-color="#c8a96e" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#c8a96e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glow2" cx="60%" cy="70%" r="40%">
+            <stop offset="0%" stop-color="#4a9d8f" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#4a9d8f" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="600" height="800" fill="url(#glow1)"/>
+        <rect width="600" height="800" fill="url(#glow2)"/>
+
+        <!-- Atom ring 1 -->
+        <ellipse cx="300" cy="360" rx="180" ry="60" fill="none" stroke="#c8a96e" stroke-width="0.8" stroke-opacity="0.3" transform="rotate(-30 300 360)"/>
+        <ellipse cx="300" cy="360" rx="180" ry="60" fill="none" stroke="#c8a96e" stroke-width="0.8" stroke-opacity="0.3" transform="rotate(30 300 360)"/>
+        <ellipse cx="300" cy="360" rx="180" ry="60" fill="none" stroke="#4a9d8f" stroke-width="0.8" stroke-opacity="0.3"/>
+
+        <!-- Nucleus -->
+        <circle cx="300" cy="360" r="18" fill="#c8a96e" fill-opacity="0.15" stroke="#c8a96e" stroke-width="1" stroke-opacity="0.6"/>
+        <circle cx="300" cy="360" r="6" fill="#c8a96e" fill-opacity="0.8"/>
+
+        <!-- Electrons (suggested) -->
+        <circle cx="480" cy="360" r="4" fill="#c8a96e" fill-opacity="0.9"/>
+        <circle cx="207" cy="306" r="4" fill="#4a9d8f" fill-opacity="0.9"/>
+        <circle cx="207" cy="414" r="4" fill="#c8a96e" fill-opacity="0.9"/>
+
+        <!-- Bond lines -->
+        <line x1="300" y1="360" x2="480" y2="360" stroke="#c8a96e" stroke-width="0.5" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+        <line x1="300" y1="360" x2="207" y2="306" stroke="#4a9d8f" stroke-width="0.5" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+        <line x1="300" y1="360" x2="207" y2="414" stroke="#c8a96e" stroke-width="0.5" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+
+        <!-- Grid dots -->
+        <g fill="#c8a96e" fill-opacity="0.12">
+          <circle cx="100" cy="100" r="1.5"/>
+          <circle cx="160" cy="100" r="1.5"/>
+          <circle cx="220" cy="100" r="1.5"/>
+          <circle cx="100" cy="160" r="1.5"/>
+          <circle cx="160" cy="160" r="1.5"/>
+          <circle cx="220" cy="160" r="1.5"/>
+          <circle cx="400" cy="560" r="1.5"/>
+          <circle cx="460" cy="560" r="1.5"/>
+          <circle cx="520" cy="560" r="1.5"/>
+          <circle cx="400" cy="620" r="1.5"/>
+          <circle cx="460" cy="620" r="1.5"/>
+          <circle cx="520" cy="620" r="1.5"/>
+        </g>
+
+        <!-- Chemical formula text decoration -->
+        <text x="80" y="220" font-family="Space Mono, monospace" font-size="13" fill="#c8a96e" fill-opacity="0.25">H₂O</text>
+        <text x="440" y="180" font-family="Space Mono, monospace" font-size="13" fill="#4a9d8f" fill-opacity="0.25">NaCl</text>
+        <text x="100" y="580" font-family="Space Mono, monospace" font-size="13" fill="#c8a96e" fill-opacity="0.25">CH₄</text>
+        <text x="440" y="520" font-family="Space Mono, monospace" font-size="13" fill="#4a9d8f" fill-opacity="0.25">CO₂</text>
+        <text x="240" y="140" font-family="Space Mono, monospace" font-size="13" fill="#c8a96e" fill-opacity="0.2">C₆H₁₂O₆</text>
+        <text x="270" y="620" font-family="Space Mono, monospace" font-size="13" fill="#4a9d8f" fill-opacity="0.2">H₂SO₄</text>
+
+        <!-- Decorative lines -->
+        <line x1="0" y1="400" x2="600" y2="400" stroke="#2a2a2a" stroke-width="1"/>
+        <line x1="300" y1="0" x2="300" y2="800" stroke="#2a2a2a" stroke-width="1"/>
+
+        <!-- Corner ornament -->
+        <rect x="540" y="60" width="40" height="40" fill="none" stroke="#c8a96e" stroke-width="0.8" stroke-opacity="0.3" transform="rotate(45 560 80)"/>
+        <rect x="20" y="700" width="40" height="40" fill="none" stroke="#4a9d8f" stroke-width="0.8" stroke-opacity="0.3" transform="rotate(45 40 720)"/>
+      </svg>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">2024</div>
+        <div class="stat-label">Graduate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2nd</div>
+        <div class="stat-label">Class Hons</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">EDO</div>
+        <div class="stat-label">State, Nigeria</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title" style="font-size: clamp(28px, 3vw, 40px); margin-bottom: 32px;">
+      Science is not a subject —<br><em>it's a language.</em>
+    </h2>
+
+    <p>
+      I'm <strong>Chukwuemeka Kingsley Obi</strong>, a Chemistry Education graduate from the
+      <strong>University of Benin</strong>, Edo State, Nigeria. I believe great science teaching
+      changes lives — and I'm committed to doing exactly that.
+    </p>
+    <p>
+      Growing up in Benin City, I saw firsthand how poor science education holds young people back.
+      That frustration became my fuel. Today, I combine a solid academic foundation with real
+      classroom curiosity to connect students with chemistry in ways that stick.
+    </p>
+    <p>
+      When I'm not lesson-planning or buried in periodic tables, I'm usually mentoring juniors,
+      volunteering at science fairs, or exploring how EdTech can reach underserved schools.
+    </p>
+  </div>
+
+  <div class="about-skills">
+    <p class="section-label">Core Competencies</p>
+
+    <div class="skill-item">
+      <div class="skill-meta">
+        <span class="skill-name">Chemistry Knowledge</span>
+        <span class="skill-pct">90%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-meta">
+        <span class="skill-name">Curriculum Development</span>
+        <span class="skill-pct">80%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-meta">
+        <span class="skill-name">Classroom Facilitation</span>
+        <span class="skill-pct">85%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-meta">
+        <span class="skill-name">Laboratory Practice</span>
+        <span class="skill-pct">78%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="78%"></div></div>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-meta">
+        <span class="skill-name">Research & Writing</span>
+        <span class="skill-pct">72%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" data-width="72%"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-title">Where it all<br><em>took shape.</em></h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">2019 — 2024</p>
+      <h3 class="timeline-title">B.Sc. (Ed.) Chemistry</h3>
+      <p class="timeline-place">University of Benin, Benin City, Edo State</p>
+      <p class="timeline-body">
+        Completed a five-year programme in Chemistry Education, gaining deep understanding of
+        inorganic, organic, and physical chemistry alongside pedagogy, educational psychology,
+        and secondary school teaching methodology. Graduated with Second Class Honours (Upper Division).
+      </p>
+      <span class="timeline-badge">2nd Class Upper · CGPA 3.54 / 5.0</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">2022 — 2023</p>
+      <h3 class="timeline-title">Teaching Practice</h3>
+      <p class="timeline-place">Government Secondary School, Benin City</p>
+      <p class="timeline-body">
+        Completed a full academic year of supervised teaching practice, designing and delivering
+        Chemistry lessons to JSS and SS classes. Developed original lesson notes, conducted
+        in-class experiments, and maintained student performance records.
+      </p>
+      <span class="timeline-badge">Grade: Excellent</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">2016 — 2018</p>
+      <h3 class="timeline-title">WAEC / NECO O'Level</h3>
+      <p class="timeline-place">Emotan College, Benin City</p>
+      <p class="timeline-body">
+        Obtained West African Senior School Certificate with distinctions in Chemistry, Mathematics,
+        Biology, and English. These results formed the foundation for admission into UNIBEN's
+        Faculty of Education.
+      </p>
+      <span class="timeline-badge">6 Distinctions · 3 Credits</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">2010 — 2016</p>
+      <h3 class="timeline-title">First School Leaving Certificate</h3>
+      <p class="timeline-place">Ogbe Primary School, Benin City</p>
+      <p class="timeline-body">
+        Completed primary education with early distinction in science and numeracy subjects,
+        building the curiosity that would later drive a career in science education.
+      </p>
+      <span class="timeline-badge">Outstanding Pupil Award</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <p class="section-label">Milestones</p>
+  <h2 class="section-title">Small wins,<br><em>real pride.</em></h2>
+
+  <div class="achieve-grid">
+
+    <div class="achieve-card">
+      <div class="achieve-icon">🏅</div>
+      <h3 class="achieve-title">Best Student — General Chemistry II</h3>
+      <p class="achieve-body">
+        Awarded best student in General Chemistry II (CHM 122) by the Department of Chemistry,
+        UNIBEN in the 2020/2021 academic session for outstanding performance in practical and
+        theory examinations.
+      </p>
+    </div>
+
+    <div class="achieve-card">
+      <div class="achieve-icon">📄</div>
+      <h3 class="achieve-title">Undergraduate Research Paper</h3>
+      <p class="achieve-body">
+        Final year project titled <em>"Effect of Inquiry-Based Learning on Students' Performance
+        in Secondary School Chemistry in Edo State"</em> — awarded a distinction by faculty supervisors
+        and recommended for departmental publication.
+      </p>
+    </div>
+
+    <div class="achieve-card">
+      <div class="achieve-icon">🎤</div>
+      <h3 class="achieve-title">Faculty Quiz Competition — Finalist</h3>
+      <p class="achieve-body">
+        Reached the final round of the Faculty of Education inter-departmental quiz competition
+        (2022), representing the Chemistry Education department and finishing as runner-up in
+        the science category.
+      </p>
+    </div>
+
+    <div class="achieve-card">
+      <div class="achieve-icon">🧪</div>
+      <h3 class="achieve-title">Science Fair Coordinator</h3>
+      <p class="achieve-body">
+        Served as student coordinator for the UNIBEN Faculty of Education Science Exhibition
+        (2023), managing logistics for 12 project teams and facilitating demonstrations for
+        over 300 secondary school visitors.
+      </p>
+    </div>
+
+    <div class="achieve-card">
+      <div class="achieve-icon">📚</div>
+      <h3 class="achieve-title">NYSC — Batch B, 2024</h3>
+      <p class="achieve-body">
+        Currently serving under the National Youth Service Corps, posted to a public secondary
+        school in Kogi State where I teach Chemistry and coordinate the school's science club.
+        Recognised for exceptional lesson delivery by school principal.
+      </p>
+    </div>
+
+    <div class="achieve-card">
+      <div class="achieve-icon">🌍</div>
+      <h3 class="achieve-title">Community Tutoring Initiative</h3>
+      <p class="achieve-body">
+        Co-founded a free weekend tutorial scheme for WAEC candidates in Oghara community,
+        Benin City — reaching over 60 students with free Chemistry and Mathematics coaching
+        sessions ahead of their examinations.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUALIFICATIONS -->
+<section class="qualifications" id="qualifications">
+  <p class="section-label">Certifications & Qualifications</p>
+  <h2 class="section-title">Credentials that<br><em>count.</em></h2>
+
+  <div class="qual-grid">
+
+    <div class="qual-item">
+      <span class="qual-num">01</span>
+      <div class="qual-content">
+        <h4 class="qual-title">B.Sc. (Ed.) Chemistry — UNIBEN</h4>
+        <p class="qual-detail">University of Benin, 2024. Certified teacher-educator in Chemistry for secondary and tertiary levels.</p>
+        <span class="qual-badge">Degree</span>
+      </div>
+    </div>
+
+    <div class="qual-item">
+      <span class="qual-num">02</span>
+      <div class="qual-content">
+        <h4 class="qual-title">Nigeria Certificate in Education (NCE) — Equivalent</h4>
+        <p class="qual-detail">Professional teaching qualification embedded within the B.Sc. Ed. programme, qualifying for placement on the TSC teachers' register.</p>
+        <span class="qual-badge">Professional</span>
+      </div>
+    </div>
+
+    <div class="qual-item">
+      <span class="qual-num">03</span>
+      <div class="qual-content">
+        <h4 class="qual-title">WAEC / NECO SSCE</h4>
+        <p class="qual-detail">West African Senior School Certificate, 2018. Six distinctions including Chemistry, Mathematics, and English Language.</p>
+        <span class="qual-badge">O'Level</span>
+      </div>
+    </div>
+
+    <div class="qual-item">
+      <span class="qual-num">04</span>
+      <div class="qual-content">
+        <h4 class="qual-title">JAMB UTME — 281 / 400</h4>
+        <p class="qual-detail">Joint Admissions and Matriculation Board examination score, 2019. Used for admission into the University of Benin.</p>
+        <span class="qual-badge">Entrance</span>
+      </div>
+    </div>
+
+    <div class="qual-item">
+      <span class="qual-num">05</span>
+      <div class="qual-content">
+        <h4 class="qual-title">Google for Education — Certified Educator Lvl 1</h4>
+        <p class="qual-detail">Completed Google's foundational educator certification, with focus on integrating Google tools into classroom learning and assessment.</p>
+        <span class="qual-badge">EdTech</span>
+      </div>
+    </div>
+
+    <div class="qual-item">
+      <span class="qual-num">06</span>
+      <div class="qual-content">
+        <h4 class="qual-title">First Aid & Safety Training</h4>
+        <p class="qual-detail">Certified in basic laboratory first aid and chemical safety management — essential for maintaining safe science environments in schools.</p>
+        <span class="qual-badge">Safety</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label" style="justify-content: center;">Let's Connect</p>
+  <h2 class="contact-title">
+    Let's build<br><em>something meaningful.</em>
+  </h2>
+  <p class="contact-sub">
+    Open to teaching opportunities, educational partnerships, research collaborations,
+    and conversations about making science education better in Nigeria.
+  </p>
+
+  <div class="contact-links">
+    <a href="mailto:ckobi@email.com" class="contact-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      ckobi@email.com
+    </a>
+    <a href="tel:+2348178887815" class="contact-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +234 817 888 7815
+    </a>
+    <a href="#" class="contact-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="#" class="contact-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-11 9V7m4 4V7"/></svg>
+      Benin City, Nigeria
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2024 Chukwuemeka Kingsley Obi</span>
+  <span>B.Sc. (Ed.) Chemistry · University of Benin</span>
+  <span>Built with care, not just code.</span>
+</footer>
+
+<script>
+  // ── HAMBURGER ──
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburger');
+    const isOpen = menu.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  function closeMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        el.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.timeline-item, .about').forEach(el => observer.observe(el));
+
+  const aboutObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width; }, 300);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.about').forEach(el => aboutObserver.observe(el));
+
+  // ── ACTIVE NAV ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
